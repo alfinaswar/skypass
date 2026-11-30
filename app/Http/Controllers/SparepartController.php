@@ -31,15 +31,27 @@ class SparepartController extends Controller
                     ->select(DB::raw('COALESCE(SUM(qty), 0)'));
             }, 'usage_30_days');
 
-        // Simple Search Logic
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where('description', 'like', "%{$search}%")
-                ->orWhere('part_number', 'like', "%{$search}%");
+        // Filter Critical Stock (Low Inventory)
+        if ($request->get('filter') === 'critical') {
+            $query->whereColumn('current_stock', '<=', 'min_stock');
         }
 
-        // Get data, ordered by newest first, paginated 10 items per page
-        $spareparts = $query->orderBy('created_at', 'desc')->paginate(10);
+        // Simple Search Logic
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('description', 'like', "%{$search}%")
+                  ->orWhere('part_number', 'like', "%{$search}%");
+            });
+        }
+
+        // Get data, paginated 10 items per page
+        if ($request->get('filter') === 'critical') {
+            $query->orderBy('current_stock', 'asc');
+        } else {
+            $query->orderBy('created_at', 'desc');
+        }
+        $spareparts = $query->paginate(10)->withQueryString();
 
         return view('spareparts.index', compact('spareparts'));
     }

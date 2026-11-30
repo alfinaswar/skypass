@@ -229,15 +229,15 @@
                                         @if($tab === 'OUT')
                                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium {{ $lastRowBorder }}">
                                                 @if($trx->status === 'completed')
-                                                    <div class="flex items-center justify-end gap-3">
+                                                    <div class="flex items-center justify-end gap-2">
                                                         @if(count($beforeItems) > 0)
-                                                            <button type="button" onclick='openProofModal(@json($detail->part_name), "Before", @json($beforeItems))' class="text-amber-700 hover:text-amber-900 font-semibold underline">
-                                                                Lihat Before{{ count($beforeItems) > 1 ? ' (' . count($beforeItems) . ')' : '' }}
+                                                            <button type="button" onclick='openProofModal(@json($detail->part_name), "Before", @json($beforeItems))' class="px-3 py-1 rounded-md text-xs font-bold bg-yellow-100 text-yellow-800 hover:bg-yellow-200 transition shadow-sm" style="background-color: #fef9c3; color: #854d0e; border: 1px solid #fde047;">
+                                                                Before
                                                             </button>
                                                         @endif
                                                         @if(count($afterItems) > 0)
-                                                            <button type="button" onclick='openProofModal(@json($detail->part_name), "After", @json($afterItems))' class="text-blue-700 hover:text-blue-900 font-semibold underline">
-                                                                Lihat After{{ count($afterItems) > 1 ? ' (' . count($afterItems) . ')' : '' }}
+                                                            <button type="button" onclick='openProofModal(@json($detail->part_name), "After", @json($afterItems))' class="px-3 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-800 hover:bg-blue-200 transition shadow-sm" style="background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;">
+                                                                After
                                                             </button>
                                                         @endif
                                                         @if(count($beforeItems) === 0 && count($afterItems) === 0)

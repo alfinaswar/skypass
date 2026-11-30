@@ -33,12 +33,21 @@
             @endif
 
             <!-- TOOLBAR: SEARCH & ADD BUTTON -->
+            @if(request('filter') === 'critical')
+                <div class="mb-4 bg-red-50 border-l-4 border-red-600 p-3 rounded-r-md flex items-center justify-between">
+                    <span class="text-sm font-bold text-red-800">Showing: Critical Stock Items (Low Inventory)</span>
+                    <a href="{{ route('spareparts.index') }}" class="text-xs font-bold text-blue-700 hover:underline">Show All Spareparts &rarr;</a>
+                </div>
+            @endif
             <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
                 
                 <!-- Search Form & Layout Button -->
                 <div class="w-full md:w-1/2 flex gap-3">
                     <!-- TAMBAHKAN ID searchForm -->
                     <form action="{{ route('spareparts.index') }}" method="GET" class="flex-grow" id="searchForm">
+                        @if(request('filter') === 'critical')
+                            <input type="hidden" name="filter" value="critical">
+                        @endif
                         <div class="flex rounded-md shadow-sm">
                             <div class="relative flex-grow focus-within:z-10">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

@@ -93,12 +93,15 @@
                 <!-- 3. CRITICAL STOCK TABLE (Left - 2/3 Width) -->
                 <div class="lg:col-span-2 bg-white overflow-hidden shadow-sm sm:rounded-lg border-t-4 border-red-600">
                     <div class="p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                            <span class="bg-red-100 text-red-600 p-1 rounded mr-2">
-                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            </span>
-                            Critical Stock Items (Low Inventory)
-                        </h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                                <span class="bg-red-100 text-red-600 p-1 rounded mr-2">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </span>
+                                Critical Stock Items (Low Inventory)
+                            </h3>
+                            <a href="{{ route('spareparts.index', ['filter' => 'critical']) }}" class="text-xs text-blue-600 hover:underline">View All</a>
+                        </div>
                         <div class="overflow-x-auto">
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
