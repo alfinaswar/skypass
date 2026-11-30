@@ -57,6 +57,28 @@ class SparepartController extends Controller
     }
 
     /**
+     * Display all critical stock items (Low Inventory).
+     */
+    public function critical(Request $request)
+    {
+        $query = DB::table('spareparts')
+            ->whereColumn('current_stock', '<=', 'min_stock');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('description', 'like', "%{$search}%")
+                  ->orWhere('part_number', 'like', "%{$search}%")
+                  ->orWhere('rack_location', 'like', "%{$search}%");
+            });
+        }
+
+        $criticalItems = $query->orderBy('current_stock', 'asc')->paginate(15)->withQueryString();
+
+        return view('spareparts.critical', compact('criticalItems'));
+    }
+
+    /**
      * Show the form for creating a new sparepart.
      */
     public function create()

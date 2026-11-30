@@ -100,7 +100,7 @@
                                 </span>
                                 Critical Stock Items (Low Inventory)
                             </h3>
-                            <a href="{{ route('spareparts.index', ['filter' => 'critical']) }}" class="text-xs text-blue-600 hover:underline">View All</a>
+                            <a href="{{ route('spareparts.critical') }}" class="text-xs text-blue-600 hover:underline">View All</a>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="min-w-full divide-y divide-gray-200">

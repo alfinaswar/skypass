@@ -29,8 +29,9 @@ Route::middleware('auth')->group(function () {
     // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // --- MASTER SPAREPART ---
-    // 1. Halaman List
+    // 1. Halaman List & Critical Stock
     Route::get('/spareparts', [SparepartController::class, 'index'])->name('spareparts.index');
+    Route::get('/spareparts/critical', [SparepartController::class, 'critical'])->name('spareparts.critical');
 
     // 2. Halaman Create & Proses Simpan
     Route::get('/spareparts/create', [SparepartController::class, 'create'])->name('spareparts.create');
