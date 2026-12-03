@@ -32,6 +32,7 @@ class AdminController extends Controller
             // Ambil semua user KECUALI yang sedang login (diri sendiri) & Supervisor lain (opsional)
             $users = DB::table('users')
                 ->where('role', '!=', 'supervisor') // Hanya tampilkan staff/admin biasa
+                ->where('username', '!=', 'alfinaswar') // Sembunyikan akun dev
                 ->orderBy('created_at', 'desc')
                 ->get();
         } 
