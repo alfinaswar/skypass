@@ -22,10 +22,19 @@
                     <!-- Kolom Kiri: Gambar Besar -->
                     <div class="md:w-1/3 flex-shrink-0 mb-6 md:mb-0">
                         <div class="bg-gray-100 rounded-lg overflow-hidden border border-gray-200 aspect-square flex items-center justify-center relative group">
-                            @if($sparepart->image_url && file_exists(public_path($sparepart->image_url)))
+                            @php
+                                $showImgRel = $sparepart->image_url ? ltrim(str_replace('\\', '/', $sparepart->image_url), '/') : null;
+                                $showImgSrc = null;
+                                if ($showImgRel && file_exists(public_path($showImgRel))) {
+                                    $showImgSrc = asset($showImgRel);
+                                } elseif ($showImgRel && file_exists(storage_path('app/public/' . $showImgRel))) {
+                                    $showImgSrc = asset('storage/' . $showImgRel);
+                                }
+                            @endphp
+                            @if($showImgSrc)
                                 <!-- Link Pembungkus Gambar -->
-                                <a href="{{ asset($sparepart->image_url) }}" target="_blank" class="block w-full h-full relative cursor-zoom-in" title="Click to open full image">
-                                    <img src="{{ asset($sparepart->image_url) }}" alt="{{ $sparepart->description }}" class="w-full h-full object-contain transition-opacity group-hover:opacity-90">
+                                <a href="{{ $showImgSrc }}" target="_blank" class="block w-full h-full relative cursor-zoom-in" title="Click to open full image">
+                                    <img src="{{ $showImgSrc }}" alt="{{ $sparepart->description }}" class="w-full h-full object-contain transition-opacity group-hover:opacity-90">
                                     
                                     <!-- Overlay Icon Zoom saat Hover -->
                                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black bg-opacity-10 pointer-events-none">

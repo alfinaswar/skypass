@@ -127,8 +127,17 @@
                                     
                                     <!-- LOGIC PREVIEW: Show existing image if no new file selected -->
                                     <div id="previewContainer">
-                                        @if($sparepart->image_url && file_exists(public_path($sparepart->image_url)))
-                                            <img id="imagePreview" src="{{ asset($sparepart->image_url) }}" class="mx-auto h-32 w-auto object-contain rounded-md mb-2 shadow-sm border border-gray-200" />
+                                        @php
+                                            $editImgRel = $sparepart->image_url ? ltrim(str_replace('\\', '/', $sparepart->image_url), '/') : null;
+                                            $editImgSrc = null;
+                                            if ($editImgRel && file_exists(public_path($editImgRel))) {
+                                                $editImgSrc = asset($editImgRel);
+                                            } elseif ($editImgRel && file_exists(storage_path('app/public/' . $editImgRel))) {
+                                                $editImgSrc = asset('storage/' . $editImgRel);
+                                            }
+                                        @endphp
+                                        @if($editImgSrc)
+                                            <img id="imagePreview" src="{{ $editImgSrc }}" class="mx-auto h-32 w-auto object-contain rounded-md mb-2 shadow-sm border border-gray-200" />
                                             <p id="currentImageText" class="text-xs text-gray-500 mb-2">(Current Image)</p>
                                         @else
                                             <!-- If no image exists, show icon (hidden by JS if new image selected) -->
