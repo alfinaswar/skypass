@@ -394,6 +394,7 @@ class TransactionController extends Controller
                 'transactions.invoice_no',
                 'transactions.source_name as vendor_name',
                 'spareparts.description as item_name',
+                'spareparts.part_number',
                 'transaction_details.qty',
                 'spareparts.unit'
             )

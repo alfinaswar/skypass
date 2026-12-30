@@ -157,7 +157,10 @@
                                             @foreach($items as $index => $item)
                                                 <div class="flex justify-between items-center text-sm" 
                                                      @if($index >= 2) x-show="expanded" style="display: none;" @endif>
-                                                    <span class="text-gray-700 truncate pr-2 w-3/4" title="{{ $item->item_name }}">{{ $item->item_name }}</span>
+                                                    <div class="min-w-0 pr-2 w-3/4">
+                                                        <div class="text-gray-700 truncate" title="{{ $item->item_name }}">{{ $item->item_name }}</div>
+                                                        <div class="text-[11px] text-gray-400 font-mono truncate">{{ $item->part_number ?? '-' }}</div>
+                                                    </div>
                                                     <span class="font-bold text-blue-700 text-xs whitespace-nowrap bg-blue-50 px-1.5 py-0.5 rounded">
                                                         {{ $item->qty }} {{ $item->unit }}
                                                     </span>
